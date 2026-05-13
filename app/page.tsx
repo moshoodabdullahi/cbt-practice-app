@@ -3,8 +3,9 @@
 import React, { useState } from 'react';
 import { LoginPage } from './components/LoginPage';
 import { CreateProfilePage, ProfileData } from './components/CreateProfilePage';
+import { ForgetPasswordPage } from './components/ForgetPasswordPage';
 
-type AppScreen = 'login' | 'register' | 'subject-selection';
+type AppScreen = 'login' | 'register' | 'forget-password' | 'subject-selection';
 
 interface UserData {
   fullName: string;
@@ -18,7 +19,7 @@ export default function App() {
 
   const handleLogin = (email: string, password: string): void => {
     const mockUser: UserData = {
-      fullName: 'Oluwaseun Adeleke',
+      fullName: 'Abdullahi Moshood',
       email: email,
       registrationNumber: '12345678AB',
     };
@@ -29,6 +30,25 @@ export default function App() {
 
   const handleNavigateToRegister = (): void => {
     setCurrentScreen('register');
+  };
+
+  const handleNavigateToLogin = (): void => {
+    setCurrentScreen('login');
+  };
+
+  const handleNavigateToForgetPassword = (): void => {
+    setCurrentScreen('forget-password');
+  };
+
+  const handleForgotPasswordVerification = (email: string): void => {
+    const mockUser: UserData = {
+      fullName: 'Abdullahi Moshood',
+      email: email,
+      registrationNumber: '12345678AB',
+    };
+
+    setUserData(mockUser);
+    setCurrentScreen('subject-selection');
   };
 
   const handleCreateProfile = (profileData: ProfileData): void => {
@@ -46,19 +66,12 @@ export default function App() {
     setCurrentScreen('subject-selection');
   };
 
-  const handleNavigateToLogin = (): void => {
-    setCurrentScreen('login');
-  };
-
-  const handleGoBackFromSettings = (): void => {
-    setCurrentScreen('subject-selection');
-  };
-
   if (currentScreen === 'login') {
     return (
       <LoginPage
         onLogin={handleLogin}
         onNavigateToRegister={handleNavigateToRegister}
+        onNavigateToForgetPassword={handleNavigateToForgetPassword}
       />
     );
   }
@@ -72,8 +85,13 @@ export default function App() {
     );
   }
 
-  if (currentScreen === 'subject-selection') {
-    return <div>Subject Selection Page</div>;
+  if (currentScreen === 'forget-password') {
+    return (
+      <ForgetPasswordPage
+        onVerificationSuccess={handleForgotPasswordVerification}
+        onNavigateToLogin={handleNavigateToLogin}
+      />
+    );
   }
 
   return null;

@@ -6,9 +6,10 @@ import { BookOpen, Mail, Lock, ArrowRight } from 'lucide-react';
 interface LoginPageProps {
   onLogin: (email: string, password: string) => void;
   onNavigateToRegister: () => void;
+  onNavigateToForgetPassword: () => void;
 }
 
-export function LoginPage({ onLogin, onNavigateToRegister }: LoginPageProps) {
+export function LoginPage({ onLogin, onNavigateToRegister, onNavigateToForgetPassword }: LoginPageProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
@@ -108,7 +109,8 @@ export function LoginPage({ onLogin, onNavigateToRegister }: LoginPageProps) {
             <div className="text-right">
               <button
                 type="button"
-                className="text-sm text-[#1E3A8A] hover:text-[#1E3A8A]/80 font-medium"
+                onClick={onNavigateToForgetPassword}
+                className="text-sm text-[#1E3A8A] hover:text-[#1E3A8A]/80 font-medium cursor-pointer"
               >
                 Forgot Password?
               </button>
@@ -116,7 +118,7 @@ export function LoginPage({ onLogin, onNavigateToRegister }: LoginPageProps) {
 
             <button
               type="submit"
-              className="w-full bg-[#1E3A8A] text-white py-3.5 rounded-lg font-semibold hover:bg-[#1E3A8A]/90 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+              className="w-full bg-[#1E3A8A] text-white py-3.5 rounded-lg font-semibold hover:bg-[#1E3A8A]/90 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer"
             >
               Sign In
               <ArrowRight className="w-5 h-5" />
@@ -134,10 +136,10 @@ export function LoginPage({ onLogin, onNavigateToRegister }: LoginPageProps) {
 
           <div className="text-center">
             <p className="text-gray-600">
-              Don't have an account?{' '}
+              Dont have an account?{' '}
               <button
                 onClick={onNavigateToRegister}
-                className="text-[#1E3A8A] hover:text-[#1E3A8A]/80 font-semibold"
+                className="text-[#1E3A8A] hover:text-[#1E3A8A]/80 font-semibold cursor-pointer"
               >
                 Create Profile
               </button>
