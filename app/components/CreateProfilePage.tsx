@@ -143,7 +143,7 @@ export function CreateProfilePage({ onCreateProfile, onNavigateToLogin }: Create
                   onChange={(e) => handleChange('fullName', e.target.value)}
                   className={`w-full text-black pl-12 pr-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] transition-all ${errors.fullName ? 'border-red-500' : 'border-gray-200'
                     }`}
-                  placeholder="e.g., Oluwaseun Adeleke"
+                  placeholder="e.g., Abdullahi Moshood"
                 />
               </div>
               {errors.fullName && <p className="mt-1.5 text-sm text-red-600">{errors.fullName}</p>}
@@ -324,7 +324,7 @@ export function CreateProfilePage({ onCreateProfile, onNavigateToLogin }: Create
 
             <button
               type="submit"
-              className="w-full bg-[#16A34A] text-white py-3.5 rounded-lg font-semibold hover:bg-[#16A34A]/90 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 mt-6"
+              className="cursor-pointer w-full bg-[#16A34A] text-white py-3.5 rounded-lg font-semibold hover:bg-[#16A34A]/90 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 mt-6"
             >
               Create Profile
               <ArrowRight className="w-5 h-5" />
@@ -336,7 +336,7 @@ export function CreateProfilePage({ onCreateProfile, onNavigateToLogin }: Create
               Already have an account?{' '}
               <button
                 onClick={onNavigateToLogin}
-                className="text-[#1E3A8A] hover:text-[#1E3A8A]/80 font-semibold"
+                className="text-[#1E3A8A] hover:text-[#1E3A8A]/80 font-semibold cursor-pointer"
               >
                 Sign In
               </button>
