@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { LoginPage } from './components/LoginPage';
 import { CreateProfilePage, ProfileData } from './components/CreateProfilePage';
 import { ForgetPasswordPage } from './components/ForgetPasswordPage';
+import { SubjectSelectionPage } from './components/SubjectSelectionPage';
 
 type AppScreen = 'login' | 'register' | 'forget-password' | 'subject-selection';
 
