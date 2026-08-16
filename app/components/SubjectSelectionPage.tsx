@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { BookOpen, Clock, FileText, ArrowRight, CheckCircle2, LogOut, AlertCircle } from 'lucide-react';
 
