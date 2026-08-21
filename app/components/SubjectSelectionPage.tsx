@@ -342,7 +342,7 @@ export function SubjectSelectionPage({
             </div>
             <button
               onClick={onLogout}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-[#EF4444] hover:bg-red-50 rounded-lg transition-all"
+              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-[#EF4444] hover:bg-red-50 cursor-pointer rounded-lg transition-all"
             >
               <LogOut className="w-4 h-4" />
               <span className="font-medium">Logout</span>
@@ -445,7 +445,7 @@ export function SubjectSelectionPage({
                   key={subject.id}
                   onClick={() => handleSubjectToggle(subject.id)}
                   disabled={!canSelect && !isCompulsory}
-                  className={`text-left bg-white rounded-2xl p-6 border-3 transition-all relative ${
+                  className={`text-left cursor-pointer bg-white rounded-2xl p-6 border-3 transition-all relative ${
                     isSelected
                       ? 'border-[#1E3A8A] shadow-lg ring-4 ring-[#1E3A8A]/20'
                       : canSelect
@@ -512,7 +512,7 @@ export function SubjectSelectionPage({
           <button
             onClick={handleProceed}
             disabled={selectedSubjects.length !== 4}
-            className={`px-8 py-4 rounded-xl font-bold text-lg flex items-center gap-3 transition-all shadow-lg ${
+            className={`px-8 py-4 rounded-xl font-bold text-lg flex cursor-pointer items-center gap-3 transition-all shadow-lg ${
               selectedSubjects.length === 4
                 ? 'bg-[#16A34A] text-white hover:bg-[#16A34A]/90 hover:shadow-xl'
                 : 'bg-gray-300 text-gray-500 cursor-not-allowed'
