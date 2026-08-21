@@ -4,8 +4,9 @@ import React, { useState } from 'react';
 import { LoginPage } from './components/LoginPage';
 import { CreateProfilePage, ProfileData } from './components/CreateProfilePage';
 import { ForgetPasswordPage } from './components/ForgetPasswordPage';
+import { SubjectSelectionPage } from './components/SubjectSelectionPage';
 
-type AppScreen = 'login' | 'register' | 'forget-password' | 'subject-selection';
+type AppScreen = 'login' | 'register' | 'forget-password' | 'subject-selection' | 'exam-settings';
 
 interface UserData {
   fullName: string;
@@ -16,6 +17,7 @@ interface UserData {
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<AppScreen>('login');
   const [userData, setUserData] = useState<UserData | null>(null);
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
 
   const handleLogin = (email: string, password: string): void => {
     const mockUser: UserData = {
@@ -26,6 +28,19 @@ export default function App() {
 
     setUserData(mockUser);
     setCurrentScreen('subject-selection');
+  };
+
+   const handleProceedToSettings = (subjects: string[]): void => {
+    setSelectedSubjects(subjects);
+    setCurrentScreen('exam-settings');
+  };
+
+    const handleLogout = (): void => {
+    if (confirm('Are you sure you want to logout?')) {
+      setUserData(null);
+      setSelectedSubjects([]);
+      setCurrentScreen('login');
+    }
   };
 
   const handleNavigateToRegister = (): void => {
@@ -90,6 +105,17 @@ export default function App() {
       <ForgetPasswordPage
         onVerificationSuccess={handleForgotPasswordVerification}
         onNavigateToLogin={handleNavigateToLogin}
+      />
+    );
+  }
+
+  if (currentScreen === 'subject-selection' && userData) {
+    return (
+      <SubjectSelectionPage
+        candidateName={userData.fullName}
+        registrationNumber={userData.registrationNumber}
+        onProceedToConfirmation={handleProceedToSettings}
+        onLogout={handleLogout}
       />
     );
   }
